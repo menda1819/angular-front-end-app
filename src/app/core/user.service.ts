@@ -10,10 +10,18 @@ export class UserService {
   constructor(private http: HttpClient) {}
 
   getUsers(page = 0, size = 5, search = ''): Observable<any> {
-    let params = new HttpParams()
+    const keyword = search.trim();
+    if (keyword) {
+      const params = new HttpParams()
+        .set('keyword', keyword)
+        .set('page', page)
+        .set('size', size);
+      return this.http.get<any>(`${this.apiUrl}/search`, { params });
+    }
+
+    const params = new HttpParams()
       .set('page', page)
       .set('size', size);
-    if (search) params = params.set('search', search);
     return this.http.get<any>(this.apiUrl, { params });
   }
 

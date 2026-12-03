@@ -5,9 +5,10 @@
 
 <!-- Search -->
 <div class="input-group mb-3">
-  <input class="form-control" [(ngModel)]="search"
+  <input class="form-control" [(ngModel)]="search" (ngModelChange)="onSearchChange()"
          placeholder="Search by name or email..." (keyup.enter)="onSearch()" />
-  <button class="btn btn-outline-secondary" (click)="onSearch()">Search</button>
+  <button class="btn btn-outline-secondary" type="button" (click)="onSearch()">Search</button>
+  <button *ngIf="search" class="btn btn-outline-danger" type="button" (click)="clearSearch()">Clear</button>
 </div>
 
 <!-- Table -->
