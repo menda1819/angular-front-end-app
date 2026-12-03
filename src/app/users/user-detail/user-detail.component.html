@@ -1,0 +1,19 @@
+<div *ngIf="user; else loading">
+  <div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+      <h4>{{ user.firstName }} {{ user.lastName }}</h4>
+    </div>
+    <div class="card-body">
+      <p><strong>Email:</strong> {{ user.email }}</p>
+      <p><strong>Phone:</strong> {{ user.phone }}</p>
+      <p><strong>Department:</strong> {{ user.department }}</p>
+      <p><strong>Role:</strong> {{ user.role }}</p>
+      <p><strong>Active:</strong> {{ user.active ? 'Yes' : 'No' }}</p>
+    </div>
+    <div class="card-footer">
+      <a class="btn btn-warning me-2" [routerLink]="['/users', user.id, 'edit']">Edit</a>
+      <a class="btn btn-secondary" routerLink="/users">Back to List</a>
+    </div>
+  </div>
+</div>
+<ng-template #loading><p>Loading user...</p></ng-template>
